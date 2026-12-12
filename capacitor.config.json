@@ -1,0 +1,8 @@
+{
+  "appId": "tj.olamniholi.tursunzoda",
+  "appName": "Olami Niholi Tursunzoda",
+  "webDir": "www",
+  "server": {
+    "androidScheme": "https"
+  }
+}
