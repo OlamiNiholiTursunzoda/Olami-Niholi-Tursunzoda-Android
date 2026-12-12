@@ -1,0 +1,623 @@
+<!doctype html>
+<html lang="uz-Cyrl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#16834a"><link rel="manifest" href="manifest.json">
+<title>Olami Niholi Tursunzoda</title>
+<style>
+:root{--g:#16834a;--gd:#0e6337;--bg:#f2f8f3;--card:#fff;--ink:#183326;--muted:#6d8175;--line:#e1ece4}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px system-ui,-apple-system,"Segoe UI",sans-serif}
+header{background:linear-gradient(135deg,#16834a,#0d6338);color:#fff;padding:22px 18px 25px;border-radius:0 0 25px 25px}
+.top{display:flex;align-items:center;gap:12px}.logo{width:48px;height:48px;border-radius:15px;background:#ffffff25;display:grid;place-items:center;font-size:27px}
+h1{font-size:19px;margin:0}header p{margin:5px 0 0;color:#e0f4e7;font-size:12px}
+main{max-width:760px;margin:auto;padding:16px 14px 90px}.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin-top:-8px}
+.stat,.card{background:var(--card);border:1px solid var(--line);border-radius:17px;padding:14px;box-shadow:0 3px 12px #17452a08}
+.stat b{display:block;font-size:22px;color:var(--g)}.stat span{font-size:11px;color:var(--muted)}
+.section{display:flex;align-items:center;justify-content:space-between;margin:22px 2px 10px}.section h2{font-size:17px;margin:0}.btn{border:0;background:var(--g);color:white;border-radius:12px;padding:11px 14px;font-weight:650;font-size:13px}.btn.secondary{background:#e5f3e9;color:var(--gd)}.btn.danger{background:#fff0ee;color:#b43b2e}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}.crop{background:#fff;border:1px solid var(--line);border-radius:16px;padding:13px;text-align:left;color:var(--ink);cursor:pointer}.crop .emoji{font-size:25px}.crop strong{display:block;margin:5px 0}.crop small{color:var(--muted)}
+.card{margin-bottom:10px}.row{display:flex;align-items:center;justify-content:space-between;gap:8px}.muted{color:var(--muted);font-size:12px}.pill{background:#e7f5eb;color:var(--gd);border-radius:30px;padding:5px 9px;font-size:11px}
+input,select{width:100%;padding:12px;border:1px solid #d6e5da;border-radius:11px;background:#fff;font:inherit;color:var(--ink);margin:5px 0 12px}label{font-size:12px;color:var(--muted);font-weight:650}
+.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}.tabs{position:fixed;bottom:0;left:0;right:0;background:#fff;border-top:1px solid var(--line);display:flex;justify-content:space-around;overflow-x:auto;padding:9px 4px calc(9px + env(safe-area-inset-bottom));z-index:4}.tabs button{flex:0 0 auto;min-width:56px;border:0;background:none;color:var(--muted);font-size:10px;padding:5px}.tabs button.active{color:var(--g);font-weight:750}
+.hidden{display:none!important}.empty{text-align:center;padding:25px;color:var(--muted)}.stage{border-left:3px solid #b7dfc3;padding:5px 0 8px 12px;margin:9px 0}.stage b{font-size:13px}.stage small{display:block;color:var(--muted);font-size:11px}
+.modal{position:fixed;inset:0;background:#102a1c88;display:flex;align-items:flex-end;z-index:10}.sheet{background:var(--bg);width:100%;max-width:600px;margin:auto auto 0;padding:20px;border-radius:22px 22px 0 0;max-height:90vh;overflow:auto}.sheet h3{margin:0 0 15px}.note{background:#fff8e7;border:1px solid #f1e4bd;color:#745d20;padding:11px;border-radius:12px;font-size:12px;line-height:1.5}
+
+.catalog-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.product-card{background:#fff;border:1px solid var(--line);border-radius:15px;padding:12px;min-width:0}
+.pack{height:82px;border-radius:12px;background:linear-gradient(135deg,#e7f5eb,#f8fcf9);display:flex;align-items:center;justify-content:center;font-size:36px;margin-bottom:9px}
+.product-card strong{display:block;font-size:13px;margin-bottom:4px}
+.product-card small{display:block;color:var(--muted);font-size:11px;line-height:1.45}
+.product-card .rate{margin-top:8px;padding:7px;background:#fff8e7;border-radius:9px;color:#745d20;font-size:11px;line-height:1.4}
+@media(max-width:360px){.catalog-grid{grid-template-columns:1fr}}
+.market-grid{display:grid;grid-template-columns:1fr 1fr;gap:9px}.market-tile{border:1px solid var(--line);background:#fff;border-radius:14px;padding:12px;text-align:left;color:var(--ink)}.market-tile b{display:block;margin-top:5px}.market-listing{background:#fff;border:1px solid var(--line);border-radius:14px;padding:12px;margin:9px 0}.market-listing h3{font-size:15px;margin:0 0 5px}.market-price{color:var(--g);font-size:18px;font-weight:800}.market-meta{font-size:12px;color:var(--muted);line-height:1.6}.market-tag{display:inline-block;background:#e8f5ec;color:var(--gd);padding:4px 8px;border-radius:20px;font-size:11px;margin:3px 3px 3px 0}
+.nursery-item{background:#fff;border:1px solid var(--line);border-radius:14px;padding:12px;margin:9px 0}.nursery-item h3{margin:0 0 6px;font-size:15px}.nursery-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}.nursery-grid>div{background:#f5faf6;border-radius:10px;padding:9px}.nursery-grid b{display:block;color:var(--g);font-size:18px}.small-btn{border:0;border-radius:9px;padding:8px 10px;background:#e5f3e9;color:var(--gd);font-weight:650;font-size:12px}
+
+.chat-wrap{display:flex;flex-direction:column;gap:10px}
+.chat-intro{background:#e8f5ec;border:1px solid #cfe7d6;border-radius:15px;padding:13px;font-size:12px;line-height:1.5;color:#245b39}
+.chat-log{height: min(48vh,420px);min-height:230px;overflow:auto;background:#fff;border:1px solid var(--line);border-radius:15px;padding:12px;display:flex;flex-direction:column;gap:10px}
+.msg{max-width:88%;padding:10px 12px;border-radius:14px;font-size:13px;line-height:1.5;white-space:pre-wrap;overflow-wrap:anywhere}
+.msg.bot{background:#edf6ef;align-self:flex-start;border-bottom-left-radius:4px}
+.msg.user{background:#16834a;color:#fff;align-self:flex-end;border-bottom-right-radius:4px}
+.chat-compose{display:flex;gap:7px;align-items:center}
+.chat-compose input{margin:0;flex:1;min-width:0}
+.quick-asks{display:flex;gap:7px;overflow:auto;padding:2px 0 5px}
+.quick-asks button{white-space:nowrap;border:1px solid var(--line);background:#fff;border-radius:20px;padding:8px 11px;color:var(--gd);font-size:11px}
+
+/* v1.9 visual refresh */
+:root{--g:#078a3b;--gd:#075b2c;--bg:#f4f8f5;--ink:#173326;--line:#e3ece5}
+body{background:#f4f8f5;font-size:15px}
+header{padding:13px 17px 15px;background:#063f2d;border-radius:0 0 20px 20px;box-shadow:0 5px 18px #063f2d25}
+header .top{gap:10px}.logo{background:#ffffff18;border:1px solid #ffffff30}
+header h1{font-size:16px;letter-spacing:.1px}header p{font-size:11px}
+main{padding:13px 13px 100px;max-width:680px}
+.welcome-hero{position:relative;overflow:hidden;min-height:178px;padding:19px;border-radius:22px;color:#fff;background:radial-gradient(circle at 85% 20%,#39bd70 0,transparent 32%),linear-gradient(135deg,#063d2b,#087b3e 68%,#0c9c4b);box-shadow:0 8px 22px #075b2c25}
+.hero-brand{display:flex;gap:13px;align-items:flex-start;position:relative;z-index:1}.hero-leaf{width:48px;height:48px;display:grid;place-items:center;background:#ffffff20;border:1px solid #ffffff45;border-radius:16px;font-size:28px}.hero-kicker{font-size:9px;letter-spacing:1.1px;color:#c9f2d5;font-weight:800}.welcome-hero h2{font-size:24px;line-height:1.08;margin:5px 0 7px;color:#fff}.welcome-hero p{font-size:11px;margin:0;color:#e1f8e8}.hero-greenhouse{position:absolute;right:16px;bottom:12px;font-size:28px;opacity:.8;filter:drop-shadow(0 3px 4px #003c2540)}
+.stats{margin:12px 0 5px;gap:8px}.stat{border:0;border-radius:15px;padding:12px 10px;box-shadow:0 4px 14px #183b2410}.stat b{font-size:21px}.stat span{font-size:10px}.section{margin:20px 2px 10px}.section h2{font-size:16px}.home-modules{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.home-module{min-height:112px;text-align:left;border:1px solid #e2ece4;border-radius:17px;background:#fff;padding:13px;color:var(--ink);box-shadow:0 4px 13px #183b2409;display:flex;flex-direction:column;align-items:flex-start;gap:4px}.home-module:active{transform:scale(.985)}.module-icon{width:39px;height:39px;border-radius:13px;background:#e8f6ec;display:grid;place-items:center;font-size:22px;margin-bottom:3px}.home-module b{font-size:13px}.home-module small{font-size:10px;line-height:1.35;color:#718278}.home-module.ai-module{background:linear-gradient(135deg,#073e2c,#0b7540);border-color:#0b7540;color:#fff}.ai-module .module-icon{background:#ffffff20}.ai-module small{color:#d7f2df}
+.crop{border:0;box-shadow:0 3px 12px #183b240c}.tabs{justify-content:space-around;gap:0;padding-top:7px;background:#fffffff2;backdrop-filter:blur(12px);border-color:#e5eee7}.tabs button{min-width:0;flex:1;font-size:9px;padding:4px 2px}.tabs button.active{color:#078a3b}.btn{background:linear-gradient(135deg,#079642,#087536);border-radius:12px}.card,.market-listing,.nursery-item,.product-card{box-shadow:0 3px 12px #183b2409}
+@media(max-width:370px){.welcome-hero h2{font-size:21px}.hero-greenhouse{font-size:22px}.home-module{min-height:105px;padding:11px}}
+
+/* Olami Niholi visual identity v2 */
+:root{--g:#07843d;--gd:#05632e;--bg:#eff8f1;--ink:#102d1b;--muted:#607568;--line:#dcebe0}
+body{background:linear-gradient(180deg,#eaf8ee 0%,#f7fbf8 42%,#eef8f1 100%);font-family:system-ui,-apple-system,"Segoe UI",sans-serif}
+.app-header{padding:14px 16px 18px;border-radius:0 0 28px 28px;background:linear-gradient(115deg,#08743a,#05a34b 55%,#064f2a);box-shadow:0 8px 24px #064d2b35}
+.header-tools{display:flex;align-items:center;justify-content:space-between;gap:10px}.brand-lockup{display:flex;align-items:center;gap:10px;flex:1;min-width:0}.brand-lockup img{width:54px;height:54px;border-radius:15px;object-fit:cover;background:#fff}.brand-lockup h1{font-size:18px;line-height:1.12;color:white}.brand-lockup p{font-size:11px;color:#e3f8e9;margin:5px 0 0}.icon-btn{border:0;border-radius:13px;background:#ffffffed;color:#075a2d;font-size:22px;width:44px;height:44px;box-shadow:0 3px 12px #003b1d22}
+main{padding-top:13px}.welcome-hero{min-height:142px;border-radius:22px;overflow:hidden;margin:0 0 14px;padding:20px;color:white;background:linear-gradient(90deg,#064b2ddc,#08753bb0 54%,#064b2d30),url('assets/greenhouse-hero.jpg') center/cover;box-shadow:0 8px 22px #0a5a2a25;display:flex;align-items:center}.hero-copy h2{font-size:25px;line-height:1.12;margin:7px 0;color:white}.hero-copy p{margin:5px 0 0;font-size:12px;color:#edfff1}.hero-kicker{font-size:9px;letter-spacing:1px;font-weight:800;color:#d9ffe2}
+.stats{margin-top:0;gap:8px}.stat{border-radius:19px;padding:13px 10px;box-shadow:0 5px 15px #1a65301a}.stat b{font-size:25px}.stat span{font-size:11px}.section{margin:22px 2px 12px}.section h2{font-size:20px}.home-modules{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px}.home-module{min-height:143px;border:1px solid #d9ecdf;border-radius:20px;background:linear-gradient(145deg,#fff,#effaf1);padding:12px 7px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:6px;box-shadow:0 5px 14px #0a55201c;color:#102d1b}.module-icon{font-size:34px;line-height:1.2}.home-module b{font-size:14px;line-height:1.15}.home-module small{font-size:10px;line-height:1.25;color:#5c7164}.home-module:active{transform:scale(.98)}
+#cropList .card,.crop-card{border-radius:20px}.tabs{display:flex;gap:2px;overflow-x:auto;justify-content:flex-start;background:#ffffffef;backdrop-filter:blur(12px);box-shadow:0 -4px 20px #0b5c2510;padding:8px 4px max(8px,env(safe-area-inset-bottom));}.tabs button{min-width:68px;flex:1 0 68px;font-size:10px;padding:7px 3px;white-space:nowrap}.tabs button.active{background:#e2f8e7;border-radius:15px;color:#05632e;font-weight:800}
+@media(max-width:390px){.home-modules{gap:7px}.home-module{min-height:132px;padding:9px 5px}.home-module b{font-size:12px}.home-module small{font-size:9px}.brand-lockup h1{font-size:16px}}
+
+
+/* v2.3 professional visual polish */
+:root{--shadow-soft:0 8px 24px rgba(13,75,37,.09);--shadow-card:0 5px 18px rgba(13,75,37,.07)}
+body{letter-spacing:.05px;-webkit-font-smoothing:antialiased}
+button{font:inherit;transition:transform .16s ease,box-shadow .16s ease,background .16s ease}
+button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #78c995;outline-offset:2px}
+.app-header{padding:16px 17px 20px}
+.brand-lockup img{box-shadow:0 5px 15px #003b1d35;border:1px solid #ffffff75}
+.welcome-hero{min-height:184px;padding:22px;background-position:center;background-size:cover;border:1px solid #ffffff70}
+.hero-copy{max-width:82%;text-shadow:0 2px 8px #002b19a0}
+.hero-copy h2{font-size:clamp(24px,6vw,30px);max-width:310px}
+.hero-copy p{font-size:12px;line-height:1.55;max-width:300px}
+.stats{gap:9px}
+.stat{background:linear-gradient(145deg,#fff,#f4fbf5);border:1px solid #e0eee3;box-shadow:var(--shadow-card)}
+.stat b{font-size:clamp(20px,5vw,26px)}
+.section h2{letter-spacing:-.25px}
+.home-modules{gap:10px}
+.home-module{min-height:148px;padding:13px 8px;border-radius:19px;box-shadow:var(--shadow-card);transition:transform .16s ease,box-shadow .16s ease}
+.home-module:active{transform:translateY(1px) scale(.975);box-shadow:0 2px 8px #0a55201a}
+.module-icon{width:48px;height:48px;border-radius:16px;background:linear-gradient(145deg,#e4f8e9,#f4fcf5);display:grid;place-items:center;font-size:30px}
+.home-module.ai-module{background:linear-gradient(145deg,#06452b,#0a8c43);box-shadow:0 7px 20px #075b2c30}
+.ai-module .module-icon{background:#ffffff20}
+.card,.market-listing,.nursery-item,.product-card{border-radius:18px;box-shadow:var(--shadow-card);border-color:#e0ece3}
+.market-grid{gap:11px}
+.market-tile{min-height:104px;border-radius:17px;padding:14px;background:linear-gradient(145deg,#fff,#f3faf5);box-shadow:var(--shadow-card);font-size:13px}
+.market-listing{padding:15px;margin:11px 0}
+.market-listing h3{font-size:16px;line-height:1.3}
+.market-price{font-size:20px}
+.market-tag{font-weight:650}
+.product-card{padding:13px}
+.pack{height:96px;border-radius:14px;background:linear-gradient(145deg,#e0f5e6,#f7fcf8);font-size:40px}
+.chat-intro{border-radius:17px;padding:15px;box-shadow:var(--shadow-card);font-size:13px}
+.chat-log{height:min(52vh,480px);border-radius:18px;padding:14px;box-shadow:inset 0 1px 4px #164b2410}
+.msg{font-size:14px;padding:11px 13px;border-radius:16px}
+.msg.bot{background:#edf7ef;border:1px solid #e0efe3}
+.msg.user{background:linear-gradient(135deg,#078a3b,#05632e);box-shadow:0 3px 9px #05632e25}
+.chat-compose input{border-radius:15px;padding:13px 14px}
+.chat-compose .btn{min-height:46px;padding:11px 17px}
+.quick-asks button{padding:9px 13px;background:#f7fcf8;border-color:#dcebe0}
+.tabs{padding-top:9px;box-shadow:0 -5px 22px #0b5c2514}
+.tabs button{min-height:46px;border-radius:13px}
+.btn{box-shadow:0 4px 10px #08753620}
+.btn:active,.small-btn:active{transform:scale(.97)}
+input,select{border-color:#d6e7da;border-radius:13px}
+input:focus,select:focus{border-color:#078a3b;box-shadow:0 0 0 3px #078a3b18;outline:0}
+.sheet{box-shadow:0 -10px 40px #0b3e2050}
+@media(min-width:600px){
+ main{padding-left:20px;padding-right:20px}
+ .home-modules{gap:13px}
+ .home-module{min-height:158px}
+ .welcome-hero{min-height:210px}
+}
+@media(max-width:360px){
+ .welcome-hero{min-height:164px;padding:16px}
+ .home-module{min-height:120px}
+ .module-icon{width:40px;height:40px;font-size:26px}
+ .tabs button{min-width:62px;flex-basis:62px}
+}
+
+</style></head>
+<body>
+<header class="app-header"><div class="header-tools"><button class="icon-btn" onclick="tab('admin',document.querySelectorAll('.tabs button')[6])" aria-label="Меню">☰</button><div class="brand-lockup"><img src="assets/app-icon.png" alt="Olami Niholi"/><div><h1>Olami Niholi<br>Tursunzoda</h1><p>Экиндан ҳосилгача — офлайн назорат</p></div></div><button class="icon-btn" onclick="tab('admin',document.querySelectorAll('.tabs button')[6])" aria-label="Профиль">♙</button></div></header>
+<main>
+<div id="dashboard">
+<div class="welcome-hero"><div class="hero-copy"><span class="hero-kicker">ДЕҲҚОНЧИЛИК УЧУН ЯГОНА ЁРДАМЧИ</span><h2>Ҳосилингизни<br>бирга кўпайтирамиз!</h2><p>Кўчатдан ҳосилгача — барчаси бир жойда</p></div></div>
+<div class="stats"><div class="stat"><b id="count">0</b><span>Экин майдонлари</span></div><div class="stat"><b id="area">0</b><span>Жами сотих</span></div><div class="stat"><b id="harvest">0</b><span>Ҳосил, кг</span></div></div>
+<div class="section"><h2>Асосий бўлимлар</h2><span class="muted">Кераклисини танланг</span></div>
+<div class="home-modules">
+<button class="home-module ai-module" onclick="tab('ai',document.querySelectorAll('.tabs button')[5])"><span class="module-icon">🤖</span><b>AI Агроном</b><small>Савол беринг, расм юборинг</small></button>
+<button class="home-module" onclick="tab('dashboard',document.querySelectorAll('.tabs button')[0]);document.getElementById('cropList').scrollIntoView({behavior:'smooth'})"><span class="module-icon">🌿</span><b>Экинларим</b><small>Майдон ва парвариш режаси</small></button>
+<button class="home-module" onclick="tab('nursery',document.querySelectorAll('.tabs button')[2]);renderNursery()"><span class="module-icon">🌱</span><b>Кўчатхона</b><small>Кассета ва кўчат партиялари</small></button>
+<button class="home-module" onclick="tab('catalog',document.querySelectorAll('.tabs button')[3]);renderCatalog()"><span class="module-icon">🧪</span><b>Ўғит ва дорилар</b><small>Каталог ва ёрлиқ меъёрлари</small></button>
+<button class="home-module" onclick="tab('market',document.querySelectorAll('.tabs button')[4]);renderMarket()"><span class="module-icon">🛒</span><b>Агробозор</b><small>Маҳсулот ва ҳосил эълонлари</small></button>
+<button class="home-module" onclick="tab('admin',document.querySelectorAll('.tabs button')[6])"><span class="module-icon">📊</span><b>Бошқарув</b><small>Захира ва созламалар</small></button>
+<button class="home-module" onclick="tab('dashboard',document.querySelectorAll('.tabs button')[0]);document.getElementById('cropList').scrollIntoView({behavior:'smooth'})"><span class="module-icon">🗓️</span><b>Экин режаси</b><small>Экиш ва озиқлантириш жадвали</small></button>
+<button class="home-module" onclick="tab('ai',document.querySelectorAll('.tabs button')[5])"><span class="module-icon">🔎</span><b>Касаллик ташхиси</b><small>Белгилар ва расм орқали маслаҳат</small></button>
+<button class="home-module" onclick="tab('catalog',document.querySelectorAll('.tabs button')[3])"><span class="module-icon">📚</span><b>Билим ва маслаҳат</b><small>Деҳқончилик бўйича қўлланма</small></button>
+</div>
+<div class="section"><h2>Экинларим</h2><button class="btn" onclick="openAdd()">+ Майдон очиш</button></div>
+<div id="cropList" class="grid"></div>
+</div>
+<div id="detail" class="hidden">
+<div class="section"><button class="btn secondary" onclick="showDash()">← Орқага</button><button class="btn danger" onclick="deleteCurrent()">Ўчириш</button></div>
+<div class="card"><div class="row"><div><div class="muted">Экин майдони</div><h2 id="dname" style="margin:4px 0"></h2></div><span class="pill" id="dage"></span></div><div class="muted" id="dmeta"></div></div>
+<div class="section"><h2>Ўсиш босқичлари</h2></div><div class="card" id="stages"></div>
+<div class="section"><h2>Ҳимоя: касаллик ва зараркунандалар</h2></div><div class="card"><p class="muted">Қуйидаги маълумотлар умумий йўриқнома. Дорини фақат касаллик ёки зараркунанда аниқлангандан кейин, Тожикистонда рухсат этилган препарат ёрлиғи бўйича танланг.</p><div id="protection"></div></div>
+<div class="section"><h2>Озиқлантириш режаси</h2></div><div class="card"><p class="muted">Бу намунавий режа. Аниқ доза тупроқ, сув EC/pH, нав ва маҳсулот ёрлиғига қараб агроном томонидан белгиланади.</p><div id="feed"></div></div>
+<div class="section"><h2>Ҳосил ва харажат</h2></div><div class="card"><label>Терилган ҳосил (кг)</label><input id="yieldInput" type="number" min="0" placeholder="Масалан, 25"><label>Жами харажат (сомоний)</label><input id="costInput" type="number" min="0" placeholder="Масалан, 500"><label>Сотув тушуми (сомоний)</label><input id="incomeInput" type="number" min="0" placeholder="Масалан, 900"><button class="btn" onclick="saveNumbers()">Сақлаш</button><p id="profit" class="muted"></p></div>
+</div>
+<div id="admin" class="hidden">
+<div class="section"><h2>Администратор</h2></div>
+<div class="card"><div class="pill">Маҳаллий демо режими</div><p>Бу биринчи офлайн версияда маълумотлар фақат шу телефонда сақланади. Ҳозирча сервер, онлайн рўйхатдан ўтиш, реклама ва ҳақиқий администратор аккаунти уланмаган.</p><label>Администратор PIN-коди (маҳаллий экран қулфи)</label><input id="pin" type="password" inputmode="numeric" placeholder="Янги PIN ўрнатиш"><button class="btn" onclick="setPin()">PIN ўрнатиш</button><p class="muted" id="pinStatus"></p></div>
+<div class="card"><h3>Захира нусхаси</h3><button class="btn secondary" onclick="exportData()">Маълумотларни экспортлаш</button><label class="small-btn" style="display:inline-block;margin-left:6px">Захирани тиклаш<input type="file" accept="application/json,.json" style="display:none" onchange="importDataFile(this.files[0]);this.value=''"></label><p class="muted">Телефон алмаштирганда JSON захира файлини сақлаб қўйинг.</p></div>
+</div>
+<div id="catalog" class="hidden">
+<div class="section"><h2>Дори ва ўғитлар каталоги</h2></div>
+<div class="note">Расмчалар маҳсулот турини таниш учун шартли тасвир, аниқ қадоқ сурати эмас. Дори номи ва фаол моддаси Тожикистондаги очиқ каталог маълумотларидан олинган. Қўллашга рухсат ва экин бўйича ёрлиқни сепишдан олдин текширинг.</div>
+<label>Қидириш</label><input id="catalogSearch" placeholder="Номи ёки таркиби..." oninput="renderCatalog()">
+<div class="section"><h2>Ўсимликни ҳимоя қилиш дорилари</h2></div><div id="pesticideList" class="catalog-grid"></div>
+<div class="section"><h2>Ўғитлар ва озуқа моддалари</h2></div><div id="fertilizerList" class="catalog-grid"></div>
+<div class="section"><h2>Ёрлиқдаги меъёрни сақлаш</h2></div>
+<div class="card"><p class="muted">Ҳар бир препарат меъёри концентрация, экин, зараркунанда/касаллик ва ишлов усулига боғлиқ. Универсал доза берилмайди.</p>
+<label>Маҳсулот номи</label><input id="labelProduct" placeholder="Қадоқдаги аниқ ном">
+<label>Ёрлиқдаги меъёр</label><input id="labelRate" placeholder="Ёрлиқда кўрсатилган меъёр">
+<label>Экин ва муаммо</label><input id="labelCrop" placeholder="Экин / касаллик ёки босқич">
+<button class="btn" onclick="saveLabelNote()">Ёзувни сақлаш</button><p class="muted" id="labelStatus"></p><div id="labelNotes"></div></div>
+<div class="card"><strong>Расмий маълумот манбаси</strong><p class="muted">Тожикистондаги препаратлар каталоги:</p><a href="https://chemicals.tj/catalog" target="_blank" rel="noopener">chemicals.tj — препаратлар каталоги</a></div>
+</div>
+<div id="ai" class="hidden">
+<div class="section"><h2>🤖 Али — AI Агроном</h2><span class="pill">Шахсий агроном</span></div>
+<div class="chat-intro"><b>Салом! Менинг исмим Али.</b> Экинлар бўйича саволингизни ёзинг ёки ўсимлик расмини танланг. Ҳозир чат офлайн билимлар асосида жавоб беради. Жонли AI ва расмни автоматик таҳлил қилиш учун сервер/API уланиши ҳали керак.</div>
+<div class="quick-asks">
+<button onclick="quickAsk('Помидор кўчатини қандай суғораман?')">🍅 Суғориш</button>
+<button onclick="quickAsk('Кўчатда қора ножка бўлса нима қиламан?')">🦠 Қора ножка</button>
+<button onclick="quickAsk('EC ва pH ни қандай назорат қиламан?')">🧪 EC / pH</button>
+<button onclick="quickAsk('Ўғитни қандай танлайман?')">🌱 Ўғит</button>
+</div>
+<div id="chatLog" class="chat-log" aria-live="polite"><div class="msg bot">Ассалому алайкум! Мен Али, сизнинг агроном ёрдамчингизман. Экин тури, ёши, аломатлари ва шароитини ёзинг — мавжуд офлайн маълумотлар асосида ёрдам бераман.</div></div>
+<div class="card" style="padding:10px">
+<label for="plantPhoto">Ўсимлик расмини танлаш</label>
+<input id="plantPhoto" type="file" accept="image/*" onchange="previewPlantPhoto()">
+<div id="photoPreview" class="muted">Расм танланмаган.</div>
+</div>
+<div class="chat-compose"><input id="chatInput" placeholder="Алига савол ёзинг..." onkeydown="if(event.key==='Enter')sendAgronomist()"><button class="btn" onclick="sendAgronomist()">Юбориш</button></div>
+<p class="muted">Эслатма: дори дозасини тахминан бермайман. Аниқ ташхис ва препарат ёрлиғи керак.</p>
+</div>
+<div id="market" class="hidden">
+ <div class="section"><h2>🛒 Агро бозор</h2><span class="pill">Савдо майдончаси</span></div>
+ <div class="card" id="marketAuthCard">
+  <h3 style="margin-top:0">Фойдаланувчи аккаунти</h3>
+  <div id="marketAuthStatus" class="muted">Умумий бозорни кўриш учун аккаунт шарт эмас. Эълон жойлаш ва ўз эълонингизни бошқариш учун телефонни тасдиқланг.</div>
+  <label>Телефон рақами (+992...)</label><input id="marketAuthPhone" type="tel" placeholder="+992900000000" autocomplete="tel">
+  <button class="btn secondary" id="marketSendOtpBtn" onclick="marketSendOtp()">SMS код юбориш</button>
+  <div id="marketOtpArea" class="hidden">
+   <label>SMS тасдиқлаш коди</label><input id="marketOtpCode" inputmode="numeric" autocomplete="one-time-code" placeholder="6 хонали код">
+   <button class="btn" onclick="marketVerifyOtp()">Кодни тасдиқлаш</button>
+  </div>
+  <button class="small-btn hidden" id="marketSignOutBtn" onclick="marketSignOut()">Аккаунтдан чиқиш</button>
+ </div>
+ <div id="marketCloudStatus" class="note">Онлайн бозорга уланиш текширилмоқда…</div>
+
+ <div class="market-grid">
+  <button class="market-tile" onclick="setMarketType('input')">🧴<b>Ўғит ва ҳимоя воситалари</b><small class="muted">Агромаҳсулотлар эълонлари</small></button>
+  <button class="market-tile" onclick="setMarketType('harvest')">🍅<b>Ҳосил сотуви</b><small class="muted">Деҳқонлар маҳсулоти</small></button>
+ </div>
+ <div class="card" style="margin-top:12px">
+  <h3 style="margin-top:0">Эълон жойлаш</h3>
+  <label>Эълон тури</label><select id="marketType" onchange="renderMarketHint()"><option value="input">Ўғит / уруғ / рухсат этилган ҳимоя воситаси</option><option value="harvest">Ҳосил / кўчат сотуви</option></select>
+  <label>Маҳсулот номи</label><input id="marketName" placeholder="Масалан: Помидор F1 уруғи ёки помидор ҳосили">
+  <label>Тоифа</label><select id="marketCategory"><option>Ўғит</option><option>Уруғ</option><option>Ўсимликни ҳимоя қилиш воситаси</option><option>Кўчат</option><option>Сабзавот</option><option>Мева</option><option>Узум</option><option>Бошқа</option></select>
+  <label>Миқдори</label><input id="marketQty" placeholder="Масалан: 20 кг ёки 500 дона">
+  <label>Нархи (сомоний)</label><input id="marketPrice" type="number" min="0" step="0.01" placeholder="Масалан: 25">
+  <label>Жойлашув</label><input id="marketPlace" placeholder="Турсунзода, маҳалла">
+  <label>Телефон рақами</label><input id="marketPhone" type="tel" placeholder="+992...">
+  <label>Қўшимча маълумот</label><input id="marketInfo" placeholder="Сифати, нави, қадоқ ҳажми...">
+  <div id="marketHint" class="note">Ўғит ва ҳимоя воситалари учун маҳсулот ёрлиғи, таркиби ва Тожикистонда қўллашга рухсатини текширинг. Рухсатсиз ёки ёрлиқсиз препаратларни жойламанг.</div>
+  <button class="btn" style="width:100%;margin-top:10px" onclick="saveMarketListing()">Эълонни жойлаш</button>
+ </div>
+ <div class="section"><h2>Эълонлар</h2><button class="btn secondary" onclick="renderMarket()">Янгилаш</button></div>
+ <label>Қидириш</label><input id="marketSearch" placeholder="Маҳсулот ёки жойлашув бўйича" oninput="renderMarket()">
+ <div class="market-grid"><button class="btn secondary" onclick="filterMarket('all')">Ҳаммаси</button><button class="btn secondary" onclick="filterMarket('input')">Агромаҳсулот</button><button class="btn secondary" onclick="filterMarket('harvest')">Ҳосил ва кўчат</button></div>
+ <div id="marketListings"></div>
+ <p class="muted">Эълонлар Supabase онлайн базасида сақланади ва барча фойдаланувчиларга кўринади. Эълон жойлаш учун телефон SMS орқали тасдиқланган бўлиши керак.</p>
+</div>
+
+<div id="sales" class="hidden">
+ <div class="section"><h2>💰 Савдо ва молия</h2><span class="pill">Сомоний</span></div>
+ <div class="stats">
+  <div class="stat"><b id="salesRevenue">0</b><span>Тушум</span></div>
+  <div class="stat"><b id="salesDebt">0</b><span>Қарздорлик</span></div>
+  <div class="stat"><b id="salesProfit">0</b><span>Соф натижа</span></div>
+ </div>
+ <div class="card">
+  <h3>Янги сотув ёки харажат</h3>
+  <label>Тури</label><select id="financeType"><option value="sale">Сотув</option><option value="expense">Харажат</option></select>
+  <label>Маҳсулот / харажат номи</label><input id="financeName" placeholder="Помидор кўчати, ўғит, кўмир...">
+  <label>Миқдори</label><input id="financeQty" type="number" min="0.01" step="0.01" placeholder="100">
+  <label>Бирлик нархи (сомоний)</label><input id="financePrice" type="number" min="0" step="0.01" placeholder="0">
+  <label>Тўланган сумма (сотувда)</label><input id="financePaid" type="number" min="0" step="0.01" placeholder="0">
+  <label>Харидор / изоҳ</label><input id="financeParty" placeholder="Харидор исми ёки изоҳ">
+  <label>Сана</label><input id="financeDate" type="date">
+  <button class="btn" style="width:100%" onclick="saveFinanceRecord()">Сақлаш</button>
+ </div>
+ <div class="section"><h2>Операциялар</h2><button class="btn secondary" onclick="renderFinance()">Янгилаш</button></div>
+ <div id="financeList"></div>
+</div>
+<div id="reminders" class="hidden">
+ <div class="section"><h2>⏰ Эслатмалар</h2></div>
+ <div class="card">
+  <label>Вазифа</label><select id="remType"><option>Суғориш</option><option>Ўғитлаш</option><option>Дори сепиш</option><option>Кўчатни текшириш</option><option>Ҳосил йиғиш</option><option>Бошқа</option></select>
+  <label>Эслатма матни</label><input id="remText" placeholder="Масалан: помидор кўчатини текшириш">
+  <label>Сана ва вақт</label><input id="remWhen" type="datetime-local">
+  <button class="btn" style="width:100%" onclick="saveReminder()">Эслатма қўшиш</button>
+ </div>
+ <div class="note">Илова очиқ турганида эслатмалар текширилади. Телефон ёпиқ бўлганда ишлайдиган билдиришномалар учун Android notification рухсатлари ва native plugin'ни алоҳида созлаш керак.</div>
+ <div id="reminderList"></div>
+</div>
+</main>
+<nav class="tabs"><button class="active" onclick="tab('dashboard',this)">🏡<br>Бош саҳифа</button><button onclick="openAdd()">➕<br>Майдон</button><button onclick="tab('nursery',this);renderNursery()">🌱<br>Кўчатхона</button><button onclick="tab('catalog',this);renderCatalog()">🧴<br>Дори/ўғит</button><button onclick="tab('market',this);renderMarket()">🛒<br>Агро бозор</button><button onclick="tab('sales',this);renderFinance()">💰<br>Савдо</button><button onclick="tab('reminders',this);renderReminders()">⏰<br>Эслатма</button><button onclick="tab('ai',this)">🤖<br>AI агроном</button><button onclick="tab('admin',this)">🔐<br>Бошқарув</button></nav>
+<div id="modal" class="modal hidden"><div class="sheet"><div class="row"><h3>Янги экин майдони</h3><button class="btn secondary" onclick="closeAdd()">Ёпиш</button></div>
+<label>Экин тури</label><select id="cropType"><option>Помидор</option><option>Бодринг</option><option>Булғор қалампири</option><option>Бақлажон</option><option>Карам</option><option>Қулупнай</option><option>Узум</option><option>Олма</option><option>Нок</option><option>Гилос</option><option>Майиз тайёрлаш</option><option>Бошқа экин</option></select>
+<label>Майдон номи</label><input id="fieldName" placeholder="Масалан: 1-иссиқхона">
+<label>Майдон ҳажми (сотих)</label><input id="fieldArea" type="number" min="0.1" value="10">
+<label>Нав / гибрид</label><input id="variety" placeholder="Нав номини киритинг">
+<label>Ерга экиш санаси</label><input id="plantDate" type="date">
+<label>Суғориш усули</label><select id="irrigation"><option>Томчилатиб</option><option>Ариқдан</option><option>Қўлда</option></select>
+<button class="btn" style="width:100%" onclick="addCrop()">Майдонни сақлаш</button></div></div>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
+const KEY='olami_v1_data', PINKEY='olami_v1_pin';
+let crops=JSON.parse(localStorage.getItem(KEY)||'[]'), current=null;
+const icons={'Помидор':'🍅','Бодринг':'🥒','Булғор қалампири':'🫑','Бақлажон':'🍆','Карам':'🥬','Қулупнай':'🍓','Узум':'🍇','Олма':'🍎','Нок':'🍐','Гилос':'🍒','Майиз тайёрлаш':'☀️'};
+const plans={
+'Помидор':['Кўчат тутиши','Вегетация','Гуллаш','Мева тугиш','Ҳосил пишиши'],
+'Бодринг':['Илдиз отиш','Поя ва барг ўсиши','Гуллаш','Мева тугиш','Ҳосил йиғими'],
+'Булғор қалампири':['Илдиз отиш','Вегетация','Гуллаш','Мева тугиш','Мева пишиши'],
+'Бақлажон':['Илдиз отиш','Вегетация','Гуллаш','Мева тугиш','Ҳосил йиғими'],
+'Узум':['Қишки тинч давр ва токни кесиш','Куртак ёзиш ва новда ўсиши','Гултўплам шаклланиши ва гуллаш','Ғўра тугиш ва мева ўсиши','Доналар пишиши ва шакар тўплаши','Ҳосил терими','Теримдан кейин тикланиш'],
+'Олма':['Қишки тинч давр ва дарахтни кесиш','Куртак ёзиш','Гуллаш','Мева тугиш ва мева сийраклаш','Мева катталашиши','Пишиш ва терим','Теримдан кейинги парвариш'],
+'Нок':['Қишки тинч давр ва дарахтни кесиш','Куртак ёзиш','Гуллаш','Мева тугиш','Мева катталашиши','Пишиш ва терим','Теримдан кейинги парвариш'],
+'Гилос':['Қишки тинч давр ва кесиш','Куртак ёзиш','Гуллаш','Мева тугиш','Мева ранг олиши ва пишиши','Терим','Теримдан кейинги парвариш'],
+'Майиз тайёрлаш':['Пишган узумни танлаш ва териш','Бандлардан ажратиш ва саралаш','Гигиеник ювиш ва сувини кетказиш','Қуритиш','Намлик ва сифатни текшириш','Саралаш ва қадоқлаш']
+};
+const feeds=['Илдиз отиш: илдиз ривожи учун мўътадил фосфорли озиқлантиришни баҳоланг.','Вегетация: азот, калий ва микроэлементларга эҳтиёжни барг ранги ва ўсишига қараб баҳоланг.','Гуллаш: бор ва бошқа микроэлементларни фақат зарурат ва ёрлиқ меъёрида қўлланг.','Мева тугиш: калий ва кальций таъминотини назорат қилинг; кальцийни фосфат/сульфатли концентратлар билан аралаштирманг.','Ҳосил: калий, магний ва сув режимини назорат қилинг; ортиқча азотдан сақланинг.'];
+const fruitFeeds={
+'Олма':['Қишда: дарахт шаклини ва кесишни режалаштиринг.','Куртак ёзишда: тупроқ намлиги ва новда ўсишини кузатинг; таҳлилга асосланиб озиқлантиринг.','Гуллашда: совуқ ва чангланиш шароитини кузатинг.','Мева тугишда: мева юкини баҳоланг, сув танқислигига йўл қўйманг.','Мева катталашишида: калий ва кальций таъминотини таҳлилга қараб бошқаринг.','Теримда: пишиш белгисига қараб теринг, шикастланган мевани ажратинг.','Теримдан кейин: барглар соғлом турган даврда дарахт захира тўплашини қўллаб-қувватланг.'],
+'Нок':['Қишда: дарахтни кесиш ва санитар ҳолатини текширишни режалаштиринг.','Куртак ёзишда: намлик ва новда ўсишини кузатинг; азотни меъёрдан оширманг.','Гуллашда: чангланиш ва совуқ хавфини кузатинг.','Мева тугишда: мева юки ва сув режимини назорат қилинг.','Мева ўсишида: калий ва кальций таъминотини таҳлилга қараб баҳоланг.','Теримда: навга хос пишиш белгисига қараб эҳтиёткор теринг.','Теримдан кейин: дарахт соғломлиги ва тупроқ намлигини кузатинг.'],
+'Гилос':['Қишда: кесишни нав ва дарахт ёшига мос режалаштиринг.','Куртак ёзишда: гул куртаклари ва баҳорги совуқ хавфини кузатинг.','Гуллашда: чангланиш ва ҳаво ҳароратини назорат қилинг.','Мева тугишда: сувни бир меъёрда беринг; ортиқча намлик мева ёрилиши хавфини ошириши мумкин.','Мева пишишида: ҳосил юки ва озуқа мувозанатини баҳоланг.','Теримда: мевани бандчаси билан эҳтиёткор теринг ва тез совутинг.','Теримдан кейин: баргларни соғлом сақланг, касалликларни кузатинг.'],
+'Майиз тайёрлаш':['Хомашё: соғлом, пишган ва майизбоп узум навини танланг.','Саралаш: чириган ва шикастланган доналарни ажратинг.','Тозалаш: тоза ичимлик суви ва тоза жиҳозлардан фойдаланинг.','Қуритиш: тоза, ҳимояланган ва яхши шамолланадиган жойда қуритинг; чанг ва ҳашаротдан сақланг.','Сифат назорати: намлик, ранг, ҳид ва моғор белгиларини текширинг.','Қадоқлаш: озиқ-овқатга мос қуруқ қадоқда, салқин-қуруқ жойда сақланг.']
+};
+const grapeFeeds=['Қишки тинч давр: токни кесиш, симбағазни текшириш ва тупроқ таҳлилини режалаштиринг. Азотли ўғитни эрта берманг.','Куртак ёзиш ва новда ўсиши: тупроқ намлиги, азот ва микроэлемент эҳтиёжини ўсишга қараб баҳоланг. Ортиқча азот новдани ҳаддан ташқари ўсишига олиб келади.','Гуллаш олди ва гуллаш: сув стрессидан сақланг. Борни фақат таҳлил ёки белгиланган етишмовчилик бўлса, ёрлиқ меъёрида қўлланг.','Ғўра тугиш ва мева ўсиши: калий, магний ва кальций таъминотини кузатинг. Кальцийли концентратларни фосфат ёки сульфатли ўғитлар билан бир бакда аралаштирманг.','Доналар пишиши: калий ва сув режимини мувозанатланг; ортиқча азот берманг. Ҳосил сифати ва шакар тўплашини кузатинг.','Ҳосил терими: терим санаси, нав, кг ва сотув нархини қайд этинг.','Теримдан кейин: барглар соғлом турган даврда токнинг захира тўплашини қўллаб-қувватланг; тупроқ намлиги ва касалликларни назорат қилинг.'];
+
+const protectionPlans={
+'Помидор':[
+['Қора оёқ, кўчатнинг ётиб қолиши','Поянинг тупроққа яқин қисми қораяди ва ингичкалашади.','Зарарланган кўчатни олиб ташланг, суғоришни камайтириб, шамоллатинг; касета ва субстрат тозалигига эътибор беринг.','Профилактика биринчи ўринда; фунгицид фақат аниқ ташхис ва ёрлиқ бўйича.'],
+['Фитофтороз / барг доғланиши','Баргда қўнғир доғлар, нам ҳавода тез тарқалиш.','Баргни қуруқ сақланг, томчилатиб суғоринг, касал баргни олиб чиқинг.','Мисли препаратлар ёки фитофторозга қарши рўйхатдан ўтган фунгицидлар; фаол модда ва навбатлашни ёрлиқдан текширинг.'],
+['Оққанот, шира, трипс','Барг остида ҳашарот, ёпишқоқлик, нуқталар ва буралиб қолиш.','Сариқ ёпишқоқ тутқич, бегона ўтни йўқотиш, барг остини текшириш.','Зараркунанда аниқланса, рўйхатдан ўтган инсектицид/биоинсектицидни таъсир механизмини алмаштириб қўлланг.']
+],
+'Бодринг':[
+['Ун-шудринг','Барг устида оқ унсимон қоплама.','Ҳаво айланишини яхшиланг, баргни ортиқча нам қилманг.','Оидиумга қарши рўйхатдан ўтган олтингугуртли ёки бошқа фунгицид; ҳарорат чекловини ёрлиқдан текширинг.'],
+['Сохта ун-шудринг','Баргда томирлар орасида сарғиш бурчакли доғлар.','Касал баргни олиб ташланг, намликни ва шамоллатишни бошқаринг.','Сохта ун-шудрингга қарши рўйхатдан ўтган фунгицид; оддий ун-шудринг дориси билан бир хил эмас.'],
+['Ўргимчаккана, оққанот, шира','Барг остида майда кана/ҳашарот, нуқтали сарғайиш.','Барг остини лупа билан текширинг, тутқичлардан фойдаланинг.','Канага қарши акарицид ёки ҳашаротга қарши инсектицидни аниқ зараркунандага мос танланг.']
+],
+'Булғор қалампири':[
+['Бактериал доғланиш','Баргда майда қора-қўнғир доғлар, мевада доғ.','Соғлом уруғ/кўчат, асбоб гигиенаси, нам баргда ишламаслик.','Мис асосли препаратлар айрим ҳолатда профилактик ёрдам бериши мумкин; бактериал касалликни тўлиқ даволамайди.'],
+['Кулранг чириш','Гул ва мевада юмшоқ чириш, кулранг моғор.','Зарарланган қисмни олиб чиқинг, намлик ва конденсатни камайтиринг.','Botrytisга қарши рухсат этилган фунгицид фақат ёрлиқ бўйича.'],
+['Шира, трипс, оққанот','Ёш барг буралиши, нуқталар, вирус тарқалиш хавфи.','Тутқич, бегона ўтни назорат қилиш, кўчатни мунтазам кўриш.','Аниқ зараркунандага мос инсектицид/биологик восита; гуллашда асалариларни ҳимоя қилинг.']
+],
+'Бақлажон':[
+['Фитофтороз ва барг доғлари','Баргда қўнғир доғ, намда тез тарқалиш.','Касал баргни олиб ташланг, баргни нам қилмай суғоринг.','Касалликка мос рўйхатдан ўтган фунгицид; таъсир моддаларини навбатланг.'],
+['Ўргимчаккана','Баргда майда оқ нуқта, пастки томонда тўр.','Барг остини текширинг, иссиқхонада чанг ва қуруқликни камайтиринг.','Акарицидни кана турига ва ёрлиққа мос танланг; инсектицид ҳар доим канани ўлдирмайди.'],
+['Колорадо қўнғизи / шира','Баргни кемириш ёки ёш баргда колония.','Қўнғиз ва тухумларини қўлда йиғиш, майдонни текшириш.','Фақат аниқ зараркунандага қарши рўйхатдан ўтган инсектицид.']
+],
+'Карам':[
+['Кила','Илдизда шишлар, ўсимлик кундузи сўлиши.','Зарарланган ўсимликни чиқаринг, дренаж ва алмашлаб экишни йўлга қўйинг.','Касал ўсимликни оддий пуркаш дориси билан даволаб бўлмайди; тупроқ профилактикаси муҳим.'],
+['Карам капалаги қурти','Барг тешилиши, яшил қурт ва ахлатчалар.','Тухум/қуртни теринг, тўр ва биологик назоратдан фойдаланинг.','Ёш қуртларга қарши Bacillus thuringiensis (Bt) асосли восита, агар маҳаллий рўйхатда бўлса.'],
+['Қора чириш','Барг четидан V шаклли сарғайиш-қорайиш.','Соғлом уруғ, асбоб дезинфекцияси, касал қолдиқни йўқотиш.','Уруғ ва санитария профилактикаси; препарат касалликни йўқотмаслиги мумкин.']
+],
+'Қулупнай':[
+['Кулранг чириш','Гул ва мевада кулранг моғор.','Мевани ерга теккизманг, пишган ва чириган мевани тез олиб ташланг, шамоллатинг.','Botrytisга қарши маҳаллий рухсатли фунгицид; гуллашда асаларилар ва кутиш муддатига риоя қилинг.'],
+['Ун-шудринг','Барг четлари буралиб, оқ қоплама пайдо бўлиши.','Зичликни камайтиринг, зарарланган баргни олиб ташланг.','Ун-шудрингга қарши рўйхатдан ўтган фунгицид; олтингугуртнинг ҳарорат чекловини текширинг.'],
+['Кана, трипс, шира','Баргда нуқталар, бронза тус, майда ҳашаротлар.','Барг остини мунтазам текширинг, тутқич қўйинг.','Кана учун акарицид, ҳашарот учун инсектицид; ташхисга қараб алоҳида танланади.']
+],
+'Узум':[
+['Милдью (сохта ун-шудринг)','Барг устида мойсимон доғ, пастида оқ ғубор.','Токни шамоллатинг, баргни узоқ нам қолдирманг, касал баргни олиб чиқинг.','Милдьюга қарши рўйхатдан ўтган фунгицид; таъсир механизмини навбатланг.'],
+['Оидиум','Дон ва баргда кулранг-оқ унсимон қоплама.','Токни қалинлаштирманг, ҳаво айланишини таъминланг.','Оидиумга қарши олтингугурт ёки бошқа рўйхатдан ўтган фунгицид; иссиқда ёрлиқ чекловига амал қилинг.'],
+['Кулранг чириш','Ғужумда юмшоқ чириш ва кулранг моғор.','Ғужумни зичлаштирманг, зарарланган донани олиб ташланг.','Botrytisга қарши рухсатли фунгицид; теримгача кутиш муддатини текширинг.'],
+['Узум баргхўри/каналар','Баргда кемирилиш ёки майда нуқталар ва тўр.','Барг остини ва ғужумни текширинг, зараркунанда турини аниқланг.','Аниқ турга мос инсектицид ёки акарицид; асаларилар ва фойдали ҳашаротларни асранг.']
+],
+'Олма':[
+['Қўтир (парша)','Барг ва мевада зайтун-қўнғир доғлар.','Тўкилган баргларни йиғинг, дарахт тожини шамоллатинг.','Қўтирга қарши маҳаллий рўйхатдаги фунгицид; профилактик ишлов вақти муҳим.'],
+['Ун-шудринг','Ёш новда ва баргда оқ қоплама.','Зарарланган новдаларни кесиб олиб чиқинг.','Оидиум/ун-шудрингга қарши рухсатли фунгицид.'],
+['Олма қурти, шира','Мевада қурт тешиги, баргда шира колонияси.','Феромон тутқич ва мониторинг, зарарланган мевани йиғиш.','Қурт ёки ширага мос инсектицид; гуллашда сепманг, кутиш муддатига амал қилинг.']
+],
+'Нок':[
+['Нок паршаси ва барг доғлари','Барг/мевада қўнғир доғлар.','Тўкилган барг ва касал мевани йўқотинг, тожни сийрак сақланг.','Нокда қўллашга рухсат этилган фунгицидни ёрлиқдан текширинг.'],
+['Бактериал куйиш','Гул ва новдалар қорайиб, куйгандек кўринади.','Зарарланган новдани соғлом қисмдан пастроқ кесинг, асбобни дезинфекция қилинг.','Кучли зарарда агрономга мурожаат қилинг; бактериал касалликни оддий фунгицид даволамайди.'],
+['Нок битлари ва мева қуртлари','Барг буралиши, шира, мева шикастланиши.','Тутқич ва мунтазам кузатув, чумолиларни назорат қилиш.','Аниқ зараркунандага мос рухсатли инсектицид; гуллашда асаларини ҳимоя қилинг.']
+],
+'Гилос':[
+['Монилиоз','Гул ва новдалар қуриб, мевада чириш.','Мумияланган мевалар ва қуриб қолган новдаларни олиб чиқинг.','Moniliniaга қарши гилосда рухсат этилган фунгицид; гуллаш вақти ва кутиш муддатига қатъий амал қилинг.'],
+['Барг доғланиши','Баргда қизғиш-қўнғир майда доғлар, эрта тўкилиш.','Тўкилган баргларни йиғинг, тожни шамоллатинг.','Барг доғланишига қарши маҳаллий рўйхатдаги фунгицид.'],
+['Гилос пашшаси ва шира','Мева ичида қурт ёки ёш новдада шира.','Сариқ тутқич ва мева мониторинги, зарарланган мевани йўқотиш.','Зараркунанда турига мос инсектицид; терим олди кутиш муддатини текширинг.']
+],
+'Майиз тайёрлаш':[
+['Моғор ва чириш хавфи','Қуритишда нам қолган доналарда моғор ёки бегона ҳид.','Соғлом узум танланг, ифлосланган донани ажратинг, қуритиш жойи ва жиҳозларни тоза тутинг.','Майиз маҳсулотига пестицид сепманг. Озиқ-овқат хавфсизлиги ва гигиена талабларига амал қилинг.']
+]
+};
+const protectionGeneral='Дори танлашдан олдин касаллик/зараркунандани аниқланг. Савдо номи эмас, фаол модда ва экинда қўллашга рухсатини текширинг. Дозани фақат маҳсулот ёрлиғидан олинг.';
+
+
+const pesticides=[
+['Авант 15%','Индоксакарб','Инсектицид; айрим кемирувчи қуртларга қарши.','🐛'],
+['Абалон 1,8%','Абамектин','Инсектоакарицид; кана ва айрим майда зараркунандаларга қарши.','🕷️'],
+['Адмирал 10%','Пирипроксифен','Инсектицид; оққанот каби ҳашаротларнинг ривожланиш босқичларига таъсир қилади.','🪰'],
+['Актара 250 г/кг','Тиаметоксам','Инсектицид; сўрувчи ва айрим кемирувчи ҳашаротлар.','🪲'],
+['Актеллик 50%','Пиримифос-метил','Инсектицид; кенг таъсир доираси. Эҳтиёт чоралари муҳим.','🧴'],
+['Амплиго 150','Лямбда-цигалотрин (каталогда кўрсатилган)','Инсектицид; тўлиқ таркибини қадоқ ёрлиғидан текширинг.','🐛'],
+['Арриво 25%','Циперметрин','Инсектицид; айрим кемирувчи ва сўрувчи ҳашаротлар.','🪲'],
+['Актофит 0,2%','Аверсектин','Биологик асосли инсектоакарицид; айрим кана ва ҳашаротларга қарши.','🌿']
+];
+const fertilizers=[
+['Мочевина (карбамид)','Азот (N) — одатда 46%','Азотли ўғит; барг-поя ўсиши учун. Ортиқча бериш гуллаш ва мева сифатига салбий таъсир қилиши мумкин.','🟢'],
+['Кальций селитраси','Азот (N) ва кальций (Ca); таркиб брендга қараб фарқ қилади','Кальций таъминоти учун. Фосфат/сульфатли концентрат билан бир бакда аралаштирманг.','⚪'],
+['Калий нитрати','Азот (N) + калий (K₂O); кўп маҳсулотда 13-0-46','Калий ва азот манбаи; мева ўсиши ва сифатида.','🟠'],
+['МКФ / монокалий фосфат','Фосфор (P₂O₅) + калий (K₂O); кўп маҳсулотда 0-52-34','Фосфор ва калий манбаи; кальцийли концентрат билан аралаштирманг.','🔵'],
+['МАФ / моноаммоний фосфат','Азот (N) + фосфор (P₂O₅); кўп маҳсулотда 12-61-0','Фосфорли бошланғич озиқлантириш; сув pH ва EC ни кузатинг.','🟣'],
+['Калий сульфати','Калий (K₂O) + олтингугурт (S); кўп маҳсулотда 0-0-50 + S','Хлорсиз калий манбаи; таркибни қадоқдан текширинг.','🟡'],
+['Магний сульфати','Магний (Mg) + олтингугурт (S); гидрат шаклига қараб фарқ қилади','Хлорофилл ва фотосинтез учун магний манбаи.','🟩'],
+['NPK 20-20-20 / 10-5-40','Азот-фосфор-калий; рақамлар қадоқдаги фоизларни билдиради','Комплекс ўғит; микроэлементлар бор-йўқлигини алоҳида текширинг.','🌈']
+];
+function renderCatalog(){
+ const q=(document.getElementById('catalogSearch')?.value||'').toLowerCase();
+ const p=document.getElementById('pesticideList'), f=document.getElementById('fertilizerList');
+ p.innerHTML=pesticides.filter(x=>x.join(' ').toLowerCase().includes(q)).map(x=>`<div class="product-card"><div class="pack">${x[3]}</div><strong>${x[0]}</strong><small><b>Фаол модда:</b> ${x[1]}<br>${x[2]}</small><div class="rate"><b>Меъёр:</b> айнан шу қадоқ ёрлиғидаги экин ва муаммо учун кўрсатилган меъёр.</div></div>`).join('')||'<p class="muted">Топилмади.</p>';
+ f.innerHTML=fertilizers.filter(x=>x.join(' ').toLowerCase().includes(q)).map(x=>`<div class="product-card"><div class="pack">${x[3]}</div><strong>${x[0]}</strong><small><b>Таркиби:</b> ${x[1]}<br>${x[2]}</small><div class="rate"><b>Меъёр:</b> экин, босқич, сув ва маҳсулот ёрлиғига қараб.</div></div>`).join('')||'<p class="muted">Топилмади.</p>';
+ renderLabelNotes();
+}
+function saveLabelNote(){
+ const name=labelProduct.value.trim(), rate=labelRate.value.trim(), crop=labelCrop.value.trim();
+ if(!name||!rate){labelStatus.textContent='Маҳсулот номи ва ёрлиқ меъёрини киритинг.';return}
+ let arr=JSON.parse(localStorage.getItem('olami_label_notes')||'[]');arr.unshift({name,rate,crop,date:new Date().toLocaleDateString()});localStorage.setItem('olami_label_notes',JSON.stringify(arr));labelProduct.value='';labelRate.value='';labelCrop.value='';labelStatus.textContent='Ёзув телефонда сақланди.';renderLabelNotes();
+}
+function renderLabelNotes(){
+ const el=document.getElementById('labelNotes');if(!el)return;
+ const arr=JSON.parse(localStorage.getItem('olami_label_notes')||'[]');
+ el.innerHTML=arr.map(x=>`<div class="stage"><b>${esc(x.name)}</b><small>${esc(x.crop||'Экин кўрсатилмаган')} · ${esc(x.date)}<br>Ёрлиқ меъёри: ${esc(x.rate)}</small></div>`).join('');
+}
+
+
+
+let selectedPlantPhotoName='';
+function previewPlantPhoto(){
+ const f=document.getElementById('plantPhoto').files?.[0], box=document.getElementById('photoPreview');
+ if(!f){box.textContent='Расм танланмаган.';selectedPlantPhotoName='';return}
+ if(!f.type.startsWith('image/')){box.textContent='Илтимос, расм файлини танланг.';return}
+ selectedPlantPhotoName=f.name;
+ const reader=new FileReader();
+ reader.onload=()=>{box.innerHTML='';const img=document.createElement('img');img.src=reader.result;img.alt='Танланган ўсимлик расми';img.style.maxWidth='100%';img.style.maxHeight='180px';img.style.borderRadius='12px';box.appendChild(img);const p=document.createElement('p');p.className='muted';p.textContent='Расм танланди. Ҳозирча Али уни автоматик таҳлил қилмайди — жонли AI сервери уланиши керак.';box.appendChild(p)};
+ reader.readAsDataURL(f);
+}
+
+function addChatMessage(text,who){
+ const log=document.getElementById('chatLog'), el=document.createElement('div');
+ el.className='msg '+who;el.textContent=text;log.appendChild(el);log.scrollTop=log.scrollHeight;
+}
+function quickAsk(q){document.getElementById('chatInput').value=q;sendAgronomist()}
+function offlineAgronomyAnswer(q){
+ const s=q.toLowerCase();
+ if(s.includes('қора ножка')||s.includes('черная ножка')||s.includes('қора оёқ'))
+  return 'Қора ножка гумон қилинса:\n1) Ётиб қолган кўчатларни касета билан ажратинг ва чиқаринг.\n2) Субстратни ботқоқ қилманг; суғориш оралиғида ҳаво кирсин.\n3) Кўчат тагидаги намлик ва ҳаво айланишини текширинг.\n4) Кассета/асбобларни тозаланг.\n5) Касаллик кучайса, намуна билан агрономга кўрсатинг. Ташхиссиз кучли фунгицид сепманг.';
+ if(s.includes('суғор')||s.includes('сув'))
+  return 'Суғоришда календарга эмас, субстрат/тупроқ намлигига қаранг. Кассетада юқори қатлам бироз қуриб, кассета енгиллашганда сув беринг; сув тешиклардан чиқиб кетадиган даражада ботқоқ қилманг. Эрталаб суғориш маъқул. Сув ҳарорати хона/илдиз муҳитига яқин бўлсин; жуда совуқ ёки иссиқ сувдан сақланинг. Экин ёши ва касета ҳажмини айтсангиз, аниқроқ тушунтираман.';
+ if(s.includes('ec')||s.includes('ph')||s.includes('кислот'))
+  return 'EC — сув ёки эритмадаги умумий тузлар миқдорини, pH эса кислоталик-ишқорийликни кўрсатади. Ўлчовни калибрланган асбобда қилинг; манба суви ва тайёр озуқа эритмасини алоҳида ўлчанг. Мақбул EC/pH экин, ёш ва субстратга боғлиқ. Асбобингиздаги рақам ва қайси экин эканини ёзинг.';
+ if(s.includes('ўғит')||s.includes('витамин')||s.includes('озиқ'))
+  return 'Ўсимликка «витамин» деб кўпинча аминокислота/биостимуляторлар айтилади, лекин улар асосий озуқа ўрнини босмайди. Аввал экин босқичи, сув EC/pH ва барг белгисини аниқланг. Азот, фосфор, калий, кальций, магний ва микроэлементларни таҳлил/эҳтиёжга қараб беринг. Қайси экин, неча кунлик ва қандай аломат бор?';
+ if(s.includes('сарғай')||s.includes('сариқ')||s.includes('барг'))
+  return 'Барг сарғайиши бир нечта сабабдан бўлади: ортиқча сув, илдиз зарари, азот/магний етишмаслиги, pH муаммоси ёки касаллик. Қайси барг сарғайганини аниқланг: пастки эски баргми ёки юқори ёш баргми? Илдиз ва субстрат намлигини текширинг. Экин номи, ёши ва барг суратини юбориш керак.';
+ if(s.includes('помидор')||s.includes('томат'))
+  return 'Помидор бўйича ёрдам бераман. Илтимос, кўчат ёши/экилган сана, кундузги ва тунги ҳарорат, суғориш усули, EC/pH ва муаммо белгисини ёзинг. Шунда парвариш ва озиқлантиришни босқичга мос тушунтираман.';
+ return 'Бу саволга ҳозирги офлайн маълумотларимда тўлиқ жавоб йўқ. Аниқроқ ёрдам беришим учун экин номи, ёши, майдон/касета шароити, ҳарорат, суғориш ва аломатларни ёзинг. Жонли AI жавоблари сервер/API улангандан кейин ишлайди.';
+}
+const OLAMI_API_BASE = 'https://olami-niholi-tursunzoda-server.onrender.com';
+async function sendAgronomist(){
+ const input=document.getElementById('chatInput'), q=input.value.trim(), photo=document.getElementById('plantPhoto').files?.[0];
+ if(!q&&!photo)return;
+ addChatMessage((q||'Ўсимлик расмини юбордим.')+(photo?' [Расм: '+photo.name+']':''),'user');input.value='';
+ const wait=document.createElement('div');wait.className='msg bot';wait.textContent='Али жавоб тайёрлаяпти…';document.getElementById('chatLog').appendChild(wait);
+ try{
+   let response;
+   if(photo){
+     if(photo.size>5*1024*1024) throw new Error('Расм 5 MB дан кичик бўлиши керак.');
+     const dataUrl=await new Promise((resolve,reject)=>{const r=new FileReader();r.onload=()=>resolve(r.result);r.onerror=()=>reject(new Error('Расмни ўқиб бўлмади.'));r.readAsDataURL(photo)});
+     response=await fetch(OLAMI_API_BASE+'/api/diagnose',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({message:q,image:dataUrl})});
+   }else{
+     response=await fetch(OLAMI_API_BASE+'/api/chat',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({message:q})});
+   }
+   const data=await response.json(); if(!response.ok) throw new Error(data.error||'Сервер хатолиги.');
+   wait.textContent='Али: '+(data.answer||'Жавоб олинмади.');
+ }catch(e){wait.textContent='Али: серверга уланиб бўлмади. Интернетни текширинг. '+e.message+' Ҳозирча офлайн маслаҳат: '+(q?offlineAgronomyAnswer(q):'Расм билан бирга аломатларни матнда ҳам ёзинг.');}
+}
+
+function save(){localStorage.setItem(KEY,JSON.stringify(crops));render();scheduleCloudSync()}
+function age(date){if(!date)return 0;return Math.max(0,Math.floor((Date.now()-new Date(date+'T00:00:00').getTime())/86400000))}
+function render(){document.getElementById('count').textContent=crops.length;document.getElementById('area').textContent=crops.reduce((s,c)=>s+Number(c.area||0),0);document.getElementById('harvest').textContent=crops.reduce((s,c)=>s+Number(c.yield||0),0);let el=document.getElementById('cropList');el.innerHTML=crops.length?'':'<div class="empty" style="grid-column:1/-1">Ҳали майдон очилмаган.<br>«+ Майдон очиш» тугмасини босинг.</div>';crops.forEach(c=>{let b=document.createElement('button');b.className='crop';b.innerHTML=`<span class="emoji">${icons[c.type]||'🌱'}</span><strong>${esc(c.name||c.type)}</strong><small>${esc(c.type)} · ${c.area} сотих</small><br><span class="pill">${age(c.date)} кун</span>`;b.onclick=()=>openDetail(c.id);el.appendChild(b)})}
+function esc(s){return String(s).replace(/[&<>"']/g,x=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[x]))}
+function openAdd(){document.getElementById('modal').classList.remove('hidden');document.getElementById('plantDate').value=new Date().toISOString().slice(0,10)}
+function closeAdd(){document.getElementById('modal').classList.add('hidden')}
+function addCrop(){let c={id:Date.now(),type:cropType.value,name:fieldName.value.trim()||cropType.value,area:Number(fieldArea.value),variety:variety.value,date:plantDate.value,irrigation:irrigation.value,yield:0,cost:0,income:0};if(!c.area||c.area<=0||!c.date){alert('Майдон ҳажми ва экиш санасини киритинг');return}crops.push(c);save();closeAdd();showDash()}
+function tab(id,btn){['dashboard','detail','admin','catalog','ai','nursery','market','sales','reminders'].forEach(x=>document.getElementById(x).classList.toggle('hidden',x!==id));document.querySelectorAll('.tabs button').forEach(x=>x.classList.remove('active'));if(btn)btn.classList.add('active')}
+function showDash(){tab('dashboard',document.querySelector('.tabs button'))}
+function openDetail(id){current=crops.find(c=>c.id===id);if(!current)return;tab('detail');dname.textContent=current.name;dage.textContent=age(current.date)+' кун';dmeta.textContent=`${current.type} · ${current.area} сотих · ${current.variety||'Нав кўрсатилмаган'} · ${current.irrigation}`;let p=plans[current.type]||['Кўчат тутиши','Вегетация','Гуллаш','Мева тугиш','Ҳосил йиғими'];stages.innerHTML=p.map((x,i)=>`<div class="stage"><b>${i+1}. ${x}</b><small>Экилганига ${age(current.date)} кун бўлди. Босқични ўсимлик ҳолатига қараб тасдиқланг.</small></div>`).join('');feed.innerHTML=(current.type==='Узум'?grapeFeeds:(fruitFeeds[current.type]||feeds)).map((x,i)=>`<div class="stage"><b>${i+1}-босқич</b><small>${x}</small></div>`).join('');
+let pp=protectionPlans[current.type]||[['Касаллик белгиси','Барг, поя, илдиз ва мевани мунтазам текширинг.','Зарарланган қисмни ажратинг, суғориш ва шамоллатишни тўғриланг.','Ташхиссиз дори сепманг.']];
+protection.innerHTML=pp.map((x,i)=>`<div class="stage"><b>${i+1}. ${x[0]}</b><small><strong>Белги:</strong> ${x[1]}<br><strong>Биринчи чора:</strong> ${x[2]}<br><strong>Ҳимоя воситаси:</strong> ${x[3]}</small></div>`).join('')+`<div class="note"><strong>Хавфсизлик:</strong> ${protectionGeneral} Ҳимоя кийими ва кўзойнак тақинг; шамолда ва асаларилар учиб юрган гуллаш пайтида сепманг. Препаратларни ўзбошимчалик билан аралаштирманг. Теримгача кутиш муддатига риоя қилинг.</div>`;yieldInput.value=current.yield||'';costInput.value=current.cost||'';incomeInput.value=current.income||'';profit.textContent=`Соф натижа: ${(Number(current.income||0)-Number(current.cost||0)).toFixed(2)} сомоний`}
+function saveNumbers(){current.yield=Number(yieldInput.value||0);current.cost=Number(costInput.value||0);current.income=Number(incomeInput.value||0);save();profit.textContent=`Соф натижа: ${(current.income-current.cost).toFixed(2)} сомоний`}
+function deleteCurrent(){if(confirm('Бу майдонни ўчиришни хоҳлайсизми?')){crops=crops.filter(c=>c.id!==current.id);save();showDash()}}
+function setPin(){let p=pin.value;if(p.length<6){pinStatus.textContent='PIN камида 6 та белги бўлсин.';return}localStorage.setItem(PINKEY,p);pin.value='';pinStatus.textContent='PIN шу телефонда сақланди. Бу фақат маҳаллий қулф; аккаунт ёки сервер ҳимояси эмас.'}
+function exportData(){
+ const snapshot={app:'Olami Niholi Tursunzoda',formatVersion:2,exportedAt:new Date().toISOString(),data:{}};
+ for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);if(k&&k!==PINKEY)snapshot.data[k]=localStorage.getItem(k)}
+ const blob=new Blob([JSON.stringify(snapshot,null,2)],{type:'application/json'}),url=URL.createObjectURL(blob),a=document.createElement('a');
+ a.href=url;a.download='olami-niholi-zahira-'+new Date().toISOString().slice(0,10)+'.json';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1000);
+}
+function importDataFile(file){if(!file)return;const r=new FileReader();r.onload=()=>{try{const obj=JSON.parse(r.result);if(!obj||obj.app!=='Olami Niholi Tursunzoda'||!obj.data||typeof obj.data!=='object')throw new Error('Файл формати нотўғри');if(!confirm('Захира файлдаги маълумотлар шу телефондаги маълумотларга қўшилади. Давом этасизми?'))return;for(const [k,v] of Object.entries(obj.data)){if(typeof v==='string')localStorage.setItem(k,v)}crops=JSON.parse(localStorage.getItem(KEY)||'[]');render();renderNursery();renderMarket();alert('Маълумотлар тикланди.');}catch(e){alert('Захира файлини ўқиб бўлмади: '+e.message)}};r.readAsText(file)}
+const NKEY='olami_nursery_v17', CKEY='olami_nursery_checks_v17';
+function nurseryData(){return JSON.parse(localStorage.getItem(NKEY)||'[]')}
+function nurseryChecks(){return JSON.parse(localStorage.getItem(CKEY)||'[]')}
+function addNursery(){document.getElementById('nDate').value=new Date().toISOString().slice(0,10);document.getElementById('nSale').value=new Date(Date.now()+40*86400000).toISOString().slice(0,10);document.getElementById('nCrop').focus()}
+function saveNursery(){const date=nDate.value;if(!date||!Number(nTrays.value)||Number(nTrays.value)<1){alert('Экилган сана ва кассета сонини тўғри киритинг.');return}const a=nurseryData();a.unshift({id:Date.now(),crop:nCrop.value,variety:nVariety.value.trim(),cells:Number(nCells.value),trays:Number(nTrays.value),date,sale:nSale.value});localStorage.setItem(NKEY,JSON.stringify(a));nVariety.value='';renderNursery();scheduleCloudSync();alert('Кўчат партияси сақланди.')}
+function renderNursery(){const a=nurseryData(),list=document.getElementById('nurseryList'),sel=document.getElementById('checkBatch');if(!list)return;list.innerHTML=a.length?a.map(x=>{const days=Math.max(0,Math.floor((Date.now()-new Date(x.date+'T00:00:00'))/86400000));return `<div class="nursery-item"><h3>${esc(x.crop)} — ${esc(x.variety||'Нав кўрсатилмаган')}</h3><div class="nursery-grid"><div><b>${days}</b><small>кунлик</small></div><div><b>${x.trays*x.cells}</b><small>назарий ячейка</small></div><div><b>${x.trays}</b><small>кассета</small></div><div><b>${esc(x.sale||'—')}</b><small>мақсад сана</small></div></div><p class="muted">Экилган сана: ${esc(x.date)} · ${x.cells} ячейкали кассета</p><button class="small-btn" onclick="deleteNursery(${x.id})">Партияни ўчириш</button></div>`}).join(''):'<div class="empty">Ҳали кўчат партияси киритилмаган.</div>';sel.innerHTML=a.map(x=>`<option value="${x.id}">${esc(x.crop)} — ${esc(x.variety||x.date)}</option>`).join('');renderNurseryChecks()}
+function deleteNursery(id){if(!confirm('Партияни ўчирасизми?'))return;localStorage.setItem(NKEY,JSON.stringify(nurseryData().filter(x=>x.id!==id)));renderNursery()}
+function saveNurseryCheck(){const id=Number(checkBatch.value);if(!id){alert('Аввал кўчат партиясини очинг.');return}const a=nurseryChecks();a.unshift({id:Date.now(),batch:id,date:new Date().toLocaleDateString(),stem:checkStem.value,leaves:checkLeaves.value,root:checkRoot.value,moist:checkMoist.value,temp:checkTemp.value,note:checkNote.value});localStorage.setItem(CKEY,JSON.stringify(a));scheduleCloudSync();checkStem.value='';checkLeaves.value='';checkTemp.value='';checkNote.value='';renderNurseryChecks();alert('Кунлик текширув сақланди.')}
+function renderNurseryChecks(){const el=document.getElementById('checkHistory');if(!el)return;const a=nurseryChecks(),b=nurseryData();el.innerHTML='<h3>Охирги текширувлар</h3>'+(a.slice(0,12).map(x=>{const batch=b.find(y=>y.id===x.batch);return `<div class="stage"><b>${esc(batch?batch.crop:'Ўчирилган партия')} · ${esc(x.date)}</b><small>Поя: ${esc(x.stem||'—')} · Барг: ${esc(x.leaves||'—')}<br>Илдиз: ${esc(x.root)} · Намлик: ${esc(x.moist)} · Ҳарорат: ${esc(x.temp||'—')}<br>${esc(x.note||'Изоҳ йўқ')}</small></div>`}).join('')||'<p class="muted">Текширувлар ҳали йўқ.</p>')}
+
+const MKEY='olami_market_listings_v1';let marketFilter='all';
+const SUPABASE_URL='https://rhfckwmhltrobjtrcjni.supabase.co';
+const SUPABASE_PUBLISHABLE_KEY='sb_publishable_b63fG7_3oksYUwZQLGvwhQ_RK5NPvKu';
+let marketSupabase=null,marketSession=null,marketCloudRows=[];
+function marketData(){try{return JSON.parse(localStorage.getItem(MKEY)||'[]')}catch(e){return []}}
+function marketCloudReady(){return !!(window.supabase&&window.supabase.createClient&&marketSupabase)}
+function marketSetStatus(msg,isError=false){const el=document.getElementById('marketCloudStatus');if(el){el.textContent=msg;el.style.background=isError?'#fff0ee':'#eaf7ed';el.style.color=isError?'#a33127':'#245b39';}}
+async function initMarketCloud(){
+ try{
+  if(!window.supabase?.createClient){marketSetStatus('Supabase кутубхонаси юкланмади. Интернетни текширинг.',true);return}
+  marketSupabase=window.supabase.createClient(SUPABASE_URL,SUPABASE_PUBLISHABLE_KEY,{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:true}});
+  const {data,error}=await marketSupabase.auth.getSession();if(error)throw error;marketSession=data.session;
+  marketSupabase.auth.onAuthStateChange(async (_event,session)=>{marketSession=session;updateMarketAuthUI();if(session)await loadLocalDataFromCloud();await loadMarketCloud();});
+  updateMarketAuthUI();await loadLocalDataFromCloud();await loadMarketCloud();
+ }catch(e){marketSetStatus('Онлайн бозорга уланмади: '+(e.message||'созламани текширинг'),true)}
+}
+function updateMarketAuthUI(){
+ const status=document.getElementById('marketAuthStatus'),send=document.getElementById('marketSendOtpBtn'),otp=document.getElementById('marketOtpArea'),out=document.getElementById('marketSignOutBtn');
+ if(marketSession){status.textContent='Кирилган аккаунт: '+(marketSession.user.phone||'тасдиқланган фойдаланувчи')+'. Эълонларингизни жойлаш ва бошқариш мумкин.';send.classList.add('hidden');otp.classList.add('hidden');out.classList.remove('hidden');}
+ else{status.textContent='Умумий бозорни кўриш очиқ. Эълон жойлаш ва ўз эълонингизни бошқариш учун телефонни SMS орқали тасдиқланг.';send.classList.remove('hidden');out.classList.add('hidden');}
+}
+async function marketSendOtp(){
+ if(!marketSupabase){alert('Онлайн хизмат ҳали юкланмади. Интернетни текшириб, иловани қайта очинг.');return}
+ const phone=document.getElementById('marketAuthPhone').value.trim();
+ if(!/^\+[1-9]\d{7,14}$/.test(phone)){alert('Телефонни халқаро форматда киритинг. Масалан: +992900000000');return}
+ try{const {error}=await marketSupabase.auth.signInWithOtp({phone,options:{channel:'sms'}});if(error)throw error;document.getElementById('marketOtpArea').classList.remove('hidden');alert('SMS код юбориш сўрови қабул қилинди.');}
+ catch(e){alert('SMS юборилмади: '+e.message+'. Supabase Phone Provider ва SMS провайдер созламасини текширинг.')}
+}
+async function marketVerifyOtp(){
+ if(!marketSupabase){alert('Онлайн хизмат ҳали юкланмади. Интернетни текшириб, иловани қайта очинг.');return}
+ const phone=document.getElementById('marketAuthPhone').value.trim(),token=document.getElementById('marketOtpCode').value.trim();
+ if(!token){alert('SMS кодни киритинг.');return}
+ try{const {data,error}=await marketSupabase.auth.verifyOtp({phone,token,type:'sms'});if(error)throw error;marketSession=data.session;updateMarketAuthUI();await loadLocalDataFromCloud();await loadMarketCloud();alert('Телефон тасдиқланди.');}
+ catch(e){alert('Код тасдиқланмади: '+e.message)}
+}
+async function marketSignOut(){if(!marketSupabase)return;const {error}=await marketSupabase.auth.signOut();if(error)alert(error.message);marketSession=null;updateMarketAuthUI();await loadMarketCloud();}
+function setMarketType(t){marketType.value=t;renderMarketHint();marketType.scrollIntoView({behavior:'smooth',block:'center'})}
+function filterMarket(t){marketFilter=t;renderMarket()}
+function renderMarketHint(){const t=marketType.value;marketHint.textContent=t==='input'?'Ўғит ва ҳимоя воситалари учун маҳсулот ёрлиғи, таркиби ва Тожикистонда қўллашга рухсатини текширинг. Рухсатсиз ёки ёрлиқсиз препаратларни жойламанг.':'Ҳосил ёки кўчат учун нав, сифати, йиғилган сана ва мавжуд миқдорни аниқ ёзинг.';marketCategory.value=t==='input'?'Ўғит':'Сабзавот'}
+function cloudToMarket(x){return {id:x.id,cloud:true,type:x.listing_type==='input'?'input':'harvest',name:x.title||'',category:x.category||'',qty:x.quantity||'',price:Number(x.price||0),place:x.location||'',phone:x.phone||'',info:x.description||'',date:x.created_at||'',owner:x.user_id===marketSession?.user?.id}}
+
+let cloudSyncTimer=null;
+function scheduleCloudSync(){if(cloudSyncTimer)clearTimeout(cloudSyncTimer);cloudSyncTimer=setTimeout(syncLocalDataToCloud,1200)}
+async function syncLocalDataToCloud(){
+ if(!marketSupabase||!marketSession)return;
+ const records=[];
+ const add=(kind,id,payload)=>records.push({user_id:marketSession.user.id,entity_type:kind,record_id:String(id),payload});
+ crops.forEach(x=>add('field',x.id,x));
+ nurseryData().forEach(x=>add('seedling_batch',x.id,x));
+ nurseryChecks().forEach(x=>add('seedling_check',x.id,x));
+ financeData().forEach(x=>add('finance',x.id,x));
+ remindersData().forEach(x=>add('reminder',x.id,x));
+ for(const [kind,key] of [['catalog_note','olami_catalog_notes_v1']]){try{JSON.parse(localStorage.getItem(key)||'[]').forEach(x=>add(kind,x.id||JSON.stringify(x),x))}catch(e){}}
+ if(!records.length)return;
+ try{
+  const {error}=await marketSupabase.from('user_app_data').upsert(records,{onConflict:'user_id,entity_type,record_id'});
+  if(error)throw error;
+  marketSetStatus('Онлайн базага '+records.length+' та ёзув синхронланди.');
+ }catch(e){marketSetStatus('Маълумотларни онлайн синхронлаш ҳали тайёр эмас: '+e.message,true)}
+}
+async function loadLocalDataFromCloud(){
+ if(!marketSupabase||!marketSession)return;
+ try{
+  const {data,error}=await marketSupabase.from('user_app_data').select('entity_type,record_id,payload').eq('user_id',marketSession.user.id).limit(1000);
+  if(error)throw error;
+  const groups={field:[],seedling_batch:[],seedling_check:[],finance:[],reminder:[]};
+  (data||[]).forEach(r=>{if(groups[r.entity_type])groups[r.entity_type].push(r.payload)});
+  if(groups.field.length){crops=groups.field;localStorage.setItem(KEY,JSON.stringify(crops));render()}
+  if(groups.seedling_batch.length)localStorage.setItem(NKEY,JSON.stringify(groups.seedling_batch));
+  if(groups.seedling_check.length)localStorage.setItem(CKEY,JSON.stringify(groups.seedling_check));
+  if(groups.finance.length)localStorage.setItem(FINKEY,JSON.stringify(groups.finance));
+  if(groups.reminder.length)localStorage.setItem(REMKEY,JSON.stringify(groups.reminder));
+  renderNursery();renderFinance();renderReminders();
+ }catch(e){marketSetStatus('Онлайн маълумотни олиб бўлмади: '+e.message,true)}
+}
+
+async function loadMarketCloud(){
+ if(!marketSupabase){renderMarket();return}
+ try{
+  let query=marketSupabase.from('marketplace_listings').select('id,user_id,listing_type,title,description,category,quantity,unit,price,location,phone,image_url,status,created_at').eq('status','published').order('created_at',{ascending:false}).limit(100);
+  const {data,error}=await query;if(error)throw error;
+  marketCloudRows=(data||[]).map(cloudToMarket);marketSetStatus('Онлайн бозор уланди. '+marketCloudRows.length+' та эълон юкланди.');renderMarket();
+ }catch(e){marketSetStatus('Эълонларни юклаб бўлмади: '+e.message+'. Supabase жадвал ва RLS қоидаларини текширинг.',true);renderMarket()}
+}
+async function saveMarketListing(){
+ const type=marketType.value,name=marketName.value.trim(),qty=marketQty.value.trim(),price=Number(marketPrice.value),place=marketPlace.value.trim(),phone=marketPhone.value.trim();
+ if(!name||!qty||!marketPrice.value||price<0||!place||!phone){alert('Маҳсулот номи, миқдори, нархи, жойлашуви ва телефонни тўлдиринг.');return}
+ if(type==='input'&&marketCategory.value==='Ўсимликни ҳимоя қилиш воситаси'&&!marketInfo.value.trim()){alert('Ҳимоя воситаси учун фаол моддаси ва ёрлиқ маълумотини қўшимча маълумотга киритинг.');return}
+ if(!marketSession){alert('Эълон жойлаш учун аввал телефон рақамингизни SMS орқали тасдиқланг.');return}
+ const row={user_id:marketSession.user.id,listing_type:type,title:name,description:marketInfo.value.trim(),category:marketCategory.value,quantity:qty,unit:null,price,location:place,phone,image_url:null,status:'published'};
+ try{
+  const {data,error}=await marketSupabase.from('marketplace_listings').insert(row).select('id,user_id,listing_type,title,description,category,quantity,unit,price,location,phone,image_url,status,created_at').single();
+  if(error)throw error;
+  ['marketName','marketQty','marketPrice','marketPlace','marketPhone','marketInfo'].forEach(id=>document.getElementById(id).value='');
+  marketCloudRows.unshift(cloudToMarket(data));renderMarket();alert('Эълонингиз умумий онлайн бозорга жойланди.');
+ }catch(e){alert('Эълон жойланмади: '+e.message+'. marketplace_insert_own сиёсати ва жадвал устунларини текширинг.')}
+}
+function renderMarket(){
+ const el=document.getElementById('marketListings');if(!el)return;
+ const q=(document.getElementById('marketSearch')?.value||'').toLowerCase();
+ const local=marketData().map(x=>({...x,cloud:false,owner:true}));
+ const all=[...marketCloudRows,...local].filter(x=>(marketFilter==='all'||x.type===marketFilter)&&[x.name,x.category,x.place,x.info].join(' ').toLowerCase().includes(q));
+ el.innerHTML=all.length?all.map(x=>{const ph=String(x.phone||'').replace(/[^0-9+]/g,'');return `<div class="market-listing"><div class="row"><span class="market-tag">${x.type==='input'?'Агромаҳсулот':'Ҳосил / кўчат'}${x.cloud?' · Онлайн':' · Телефонда'}</span><span class="muted">${x.date?new Date(x.date).toLocaleDateString():''}</span></div><h3>${esc(x.name)}</h3><span class="market-tag">${esc(x.category)}</span><div class="market-price">${Number(x.price).toLocaleString()} сомоний</div><div class="market-meta">Миқдори: ${esc(x.qty)}<br>Жойлашув: ${esc(x.place)}<br>Телефон: ${esc(x.phone)}${x.info?'<br>Маълумот: '+esc(x.info):''}</div><div class="actions"><a class="btn" style="text-decoration:none;display:inline-block" href="tel:${ph}">Қўнғироқ қилиш</a>${x.owner?`<button class="btn danger" onclick="${x.cloud?'deleteCloudMarketListing':'deleteMarketListing'}('${x.id}')">Эълонни ўчириш</button>`:''}</div></div>`}).join(''):'<div class="empty">Ҳозирча эълон йўқ. Биринчи эълонни жойланг.</div>';
+}
+async function deleteCloudMarketListing(id){
+ if(!marketSession||!confirm('Онлайн эълонни ўчирасизми?'))return;
+ try{const {error}=await marketSupabase.from('marketplace_listings').delete().eq('id',id);if(error)throw error;marketCloudRows=marketCloudRows.filter(x=>String(x.id)!==String(id));renderMarket();}
+ catch(e){alert('Эълонни ўчириб бўлмади: '+e.message)}
+}
+function deleteMarketListing(id){if(!confirm('Бу телефондаги эски маҳаллий эълонни ўчирасизми?'))return;localStorage.setItem(MKEY,JSON.stringify(marketData().filter(x=>String(x.id)!==String(id))));renderMarket()}
+
+
+const FINKEY='olami_finance_v1', REMKEY='olami_reminders_v1';
+function financeData(){try{return JSON.parse(localStorage.getItem(FINKEY)||'[]')}catch(e){return []}}
+function saveFinanceRecord(){
+ const type=financeType.value,name=financeName.value.trim(),qty=Number(financeQty.value),price=Number(financePrice.value),paid=Number(financePaid.value||0),date=financeDate.value;
+ if(!name||!date||qty<=0||price<0||paid<0){alert('Ном, миқдор, нарх ва санани тўғри киритинг.');return}
+ const total=qty*price;if(type==='sale'&&paid>total){alert('Тўланган сумма умумий суммадан кўп бўлмасин.');return}
+ const a=financeData();a.unshift({id:Date.now(),type,name,qty,price,total,paid:type==='sale'?paid:0,debt:type==='sale'?Math.max(0,total-paid):0,party:financeParty.value.trim(),date});
+ localStorage.setItem(FINKEY,JSON.stringify(a));['financeName','financeQty','financePrice','financePaid','financeParty'].forEach(id=>document.getElementById(id).value='');renderFinance();scheduleCloudSync();
+}
+function renderFinance(){
+ const a=financeData(),sales=a.filter(x=>x.type==='sale'),expenses=a.filter(x=>x.type==='expense');
+ const revenue=sales.reduce((s,x)=>s+x.total,0),debt=sales.reduce((s,x)=>s+x.debt,0),cost=expenses.reduce((s,x)=>s+x.total,0);
+ salesRevenue.textContent=revenue.toFixed(2);salesDebt.textContent=debt.toFixed(2);salesProfit.textContent=(revenue-cost).toFixed(2);
+ financeList.innerHTML=a.length?a.map(x=>`<div class="market-listing"><div class="row"><b>${esc(x.name)}</b><span class="market-tag">${x.type==='sale'?'Сотув':'Харажат'}</span></div><div class="market-price">${Number(x.total).toFixed(2)} сомоний</div><div class="market-meta">Миқдор: ${x.qty} · Бирлик: ${x.price}<br>Сана: ${esc(x.date)} · ${esc(x.party||'Изоҳ йўқ')}<br>${x.type==='sale'?'Тўланган: '+x.paid+' · Қарз: '+x.debt:''}</div><button class="btn danger" onclick="deleteFinance(${x.id})">Ўчириш</button></div>`).join(''):'<div class="empty">Ҳали операция киритилмаган.</div>';
+}
+function deleteFinance(id){if(!confirm('Операцияни ўчирасизми?'))return;localStorage.setItem(FINKEY,JSON.stringify(financeData().filter(x=>x.id!==id)));renderFinance();scheduleCloudSync()}
+function remindersData(){try{return JSON.parse(localStorage.getItem(REMKEY)||'[]')}catch(e){return []}}
+function saveReminder(){const type=remType.value,text=remText.value.trim(),when=remWhen.value;if(!text||!when){alert('Вазифа ва санани киритинг.');return}const a=remindersData();a.unshift({id:Date.now(),type,text,when,done:false});localStorage.setItem(REMKEY,JSON.stringify(a));remText.value='';renderReminders();scheduleCloudSync()}
+function renderReminders(){const a=remindersData();reminderList.innerHTML=a.map(x=>`<div class="market-listing"><div class="row"><b>${esc(x.type)}</b><span class="market-tag">${x.done?'Бажарилди':'Кутилмоқда'}</span></div><p>${esc(x.text)}</p><div class="market-meta">${new Date(x.when).toLocaleString()}</div><div class="actions"><button class="small-btn" onclick="toggleReminder(${x.id})">${x.done?'Қайтариш':'Бажарилди'}</button><button class="btn danger" onclick="deleteReminder(${x.id})">Ўчириш</button></div></div>`).join('')||'<div class="empty">Эслатма йўқ.</div>'}
+function toggleReminder(id){const a=remindersData();const x=a.find(x=>x.id===id);if(x)x.done=!x.done;localStorage.setItem(REMKEY,JSON.stringify(a));renderReminders();scheduleCloudSync()}
+function deleteReminder(id){localStorage.setItem(REMKEY,JSON.stringify(remindersData().filter(x=>x.id!==id)));renderReminders();scheduleCloudSync()}
+function checkDueReminders(){const now=Date.now(),a=remindersData();a.filter(x=>!x.done&&!x.notified&&new Date(x.when).getTime()<=now).forEach(x=>{alert('Эслатма: '+x.type+' — '+x.text);x.notified=true});localStorage.setItem(REMKEY,JSON.stringify(a))}
+
+renderFinance();renderReminders();
+initMarketCloud();
+setInterval(checkDueReminders,60000);
+if(financeDate)financeDate.value=new Date().toISOString().slice(0,10);
+render();if('serviceWorker'in navigator)window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js'));
+</script></body></html>

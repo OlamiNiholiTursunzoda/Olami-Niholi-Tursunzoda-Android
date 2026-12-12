@@ -1,0 +1,17 @@
+{
+  "name": "Olami Niholi Tursunzoda",
+  "short_name": "Olami Niholi",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#f4f8f5",
+  "theme_color": "#07843d",
+  "lang": "uz-Cyrl",
+  "icons": [
+    {
+      "src": "assets/app-icon.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}
